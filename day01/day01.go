@@ -44,6 +44,32 @@ func Part1(rotations []string) int {
 	return count
 }
 
+func Part2(rotations []string) int {
+	ring := InitRing(0, 99)
+	ring.SetTop(50)
+	count := 0
+
+	for _, rotation := range rotations {
+		direction := rotation[0:1]
+		clicks, err := strconv.Atoi(rotation[1:])
+
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		for range clicks {
+			// Rotate one click at a time so we can check for every 0
+			ring.Rotate(direction, 1)
+
+			if ring.top.value == 0 {
+				count++
+			}
+		}
+	}
+
+	return count
+}
+
 func InitRing(start, end int) Ring {
 	ring := Ring{}
 
